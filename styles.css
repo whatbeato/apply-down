@@ -1,0 +1,121 @@
+@font-face {
+  font-family: 'Phantom Sans';
+  src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff') format('woff'),
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Phantom Sans';
+  src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff') format('woff'),
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff2') format('woff2');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Phantom Sans';
+  src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff') format('woff'),
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --accent:#ec3750; /* Hack Club red */
+  --bg:#ffffff; /* dark background */
+  --card:#ec3750; /* card surface */
+  --muted:#ffffff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Phantom Sans', system-ui, -apple-system, 'Segoe UI', Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#fff0f2;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+}
+
+.wrap{
+  min-height:100vh; /* ensure the wrapper fills the viewport */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  /* extra bottom padding so a fixed footer doesn't overlap the card */
+  padding:24px 24px 96px;
+}
+
+.card{
+  width:100%;
+  max-width:520px;
+  background:var(--card);
+  border-radius:12px;
+  padding:28px 22px;
+  box-shadow: 0 6px 24px rgba(2,6,20,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+  text-align:center;
+}
+
+.logo{
+  width:64px;
+  height:64px;
+  display:block;
+  margin:0 auto 12px;
+}
+
+.card h1{
+  margin:6px 0 8px;
+  font-size:1.5rem;
+  line-height:1.1;
+}
+
+.lead{
+  margin:0 0 18px;
+  color:var(--muted);
+  font-size:1rem;
+}
+
+.cta{
+  padding:10px 18px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  color:white;
+  font-weight:600;
+  background:var(--accent);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+  transition:transform .12s ease, filter .12s ease;
+}
+.cta:active{transform:translateY(1px)}
+.cta:hover{filter:brightness(1.03)}
+.cta:focus{outline:3px solid rgba(236,55,80,0.12); outline-offset:4px}
+
+.site-footer{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  display:block;
+  text-align:center;
+  color:var(--accent);
+  font-size:0.95rem;
+  padding:10px 12px;
+  background:transparent; /* keep it subtle */
+  /* ensure it's readable above page content */
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width:420px){
+  .card{padding:20px}
+  .logo{width:56px;height:56px}
+  .card h1{font-size:1.25rem}
+}
+
